@@ -87,6 +87,78 @@
   .card .sub{color:var(--muted); font-size:14px}
   .streak{color:var(--accent2); font-weight:700}
   .foot{color:var(--muted); font-size:12.5px; text-align:center; margin-top:16px; line-height:1.5}
+  /* category chip + round pips */
+  .catchip{display:inline-flex; align-items:center; gap:6px; background:#123f31; color:var(--accent); border:1px solid #1e6b4d; border-radius:99px; padding:3px 12px; font-size:13px; font-weight:700}
+  .catchip .diff{color:var(--accent2); font-weight:600}
+  .roundpips{display:inline-flex; gap:4px; vertical-align:middle}
+  .roundpips .pip{width:11px; height:11px; border-radius:50%; background:#10122b; border:1px solid #4a4f8f; display:inline-block}
+  .roundpips .pip.done{background:var(--accent); border-color:var(--accent)}
+  .roundpips .pip.now{background:var(--accent2); border-color:var(--accent2); box-shadow:0 0 8px rgba(255,207,61,.7)}
+  .roundpips .pip.failed{background:var(--danger); border-color:var(--danger)}
+  /* floating score popups */
+  .wordwrap{position:relative}
+  .popups{position:absolute; left:50%; top:-34px; transform:translateX(-50%); pointer-events:none; z-index:5; text-align:center; width:100%}
+  .card{max-height:94vh; overflow-y:auto}
+  #endOverlay .card{padding:20px 22px}
+  #endOverlay .card .bigscore{font-size:38px; margin:4px 0}
+  #endOverlay .card p{margin:6px 0}
+  .popup{position:absolute; left:50%; transform:translateX(-50%); font-weight:800; font-size:22px; color:var(--accent); text-shadow:0 2px 10px rgba(0,0,0,.6); animation:poprise 1.05s ease-out forwards; white-space:nowrap}
+  .popup.combo{color:var(--accent2); font-size:26px}
+  .popup.minus{color:var(--danger)}
+  .popup.bonus{color:var(--ray)}
+  @keyframes poprise{0%{opacity:0; transform:translateX(-50%) translateY(14px) scale(.7)}18%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.12)}32%{transform:translateX(-50%) translateY(-4px) scale(1)}100%{opacity:0; transform:translateX(-50%) translateY(-46px) scale(1)}}
+  .scorepulse{animation:scorepulse .35s ease}
+  @keyframes scorepulse{0%{transform:scale(1)}40%{transform:scale(1.25); color:var(--accent2)}100%{transform:scale(1)}}
+  .streak.big{font-size:17px; text-shadow:0 0 12px rgba(255,207,61,.55)}
+  /* round transition banner */
+  .banner{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:9; pointer-events:none; padding:16px}
+  .banner[hidden]{display:none}
+  .banner .inner{background:rgba(16,18,43,.94); border:2px solid var(--ray); border-radius:18px; padding:22px 30px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.55); animation:bannerin .3s ease}
+  @keyframes bannerin{from{transform:scale(.85) translateY(12px); opacity:0}to{transform:scale(1) translateY(0); opacity:1}}
+  .banner .rno{color:var(--ray); font-weight:800; letter-spacing:2px; font-size:14px}
+  .banner .rcat{font-size:30px; font-weight:800; margin:4px 0}
+  .banner .rmeta{color:var(--muted); font-size:14px}
+  /* hint preview */
+  .hintpreview{min-height:30px; text-align:center; margin-top:4px; font-size:14px; color:var(--accent2)}
+  .hintpreview .ghost{display:inline-flex; gap:4px; margin-left:6px; vertical-align:middle}
+  .hintpreview .g{min-width:24px; padding:2px 0; border-radius:6px; background:#3a2f10; border:1px solid #8a6d1f; font-weight:800; color:var(--accent2)}
+  .hintpreview .g.gone{background:transparent; border-style:dashed; color:#6b6f9e; text-decoration:line-through}
+  /* tile entrance */
+  .tile.enter{animation:tilein .28s ease backwards}
+  @keyframes tilein{from{transform:translateY(10px) scale(.8); opacity:0}to{transform:translateY(0) scale(1); opacity:1}}
+  /* end-screen results card */
+  .ranktitle{font-size:20px; font-weight:800; color:var(--ray); margin:2px 0 6px}
+  .sharegrid{font-size:22px; letter-spacing:4px; margin:6px 0}
+  .breakdown{width:100%; border-collapse:collapse; margin:12px 0 4px; font-size:13.5px; text-align:left}
+  .breakdown td,.breakdown th{padding:5px 6px; border-bottom:1px solid #34386b; vertical-align:top}
+  .breakdown th{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:1px}
+  .breakdown .pts{text-align:right; font-weight:700; color:var(--accent2); white-space:nowrap}
+  .breakdown .lad{color:#d6d9f2; word-break:break-word}
+  .statgrid{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0 2px}
+  .statgrid .cell{background:var(--panel2); border:1px solid #34386b; border-radius:12px; padding:8px 14px; min-width:96px}
+  .statgrid .cell b{display:block; font-size:19px; color:var(--ink)}
+  .statgrid .cell span{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+  .sharebox{background:#10122b; border:1px dashed #4a4f8f; border-radius:12px; padding:10px 12px; font-size:13px; color:#d6d9f2; white-space:pre-wrap; text-align:left; margin:10px 0}
+  /* touch-friendly mobile layout */
+  @media (max-width:560px){
+    body{padding:12px 8px 32px}
+    .panel{padding:12px}
+    .tile{width:clamp(44px,13.5vw,56px); height:clamp(54px,16vw,66px); font-size:clamp(24px,7vw,32px); border-radius:10px}
+    .wordarea{gap:5px; min-height:70px; margin-top:16px}
+    .hud{font-size:14px; gap:6px 10px}
+    .controls{gap:8px}
+    button.btn{flex:1 1 30%; padding:12px 8px; font-size:14.5px}
+    .card{padding:20px 16px}
+    .card .bigscore{font-size:38px}
+    .breakdown{font-size:12.5px}
+    .banner .rcat{font-size:24px}
+    .keys{display:none}
+  }
+  @media (pointer:coarse){
+    button.btn{min-height:52px}
+    .tile{min-width:48px; min-height:56px}
+    details.howto summary{padding:6px 0}
+  }
   @media (max-width:480px){ .tile{width:46px; height:58px; font-size:28px} }
 </style>
 </head>
@@ -102,7 +174,7 @@
 
   <div class="panel">
     <div class="hud">
-      <span class="stat">Round <b id="roundLabel">–</b></span>
+      <span class="stat">Round <b id="roundLabel">–</b> <span class="roundpips" id="roundPips" aria-label="round progress"></span></span>
       <span class="stat">Score <b id="scoreLabel">0</b></span>
       <span class="stat">Lives <span class="lives" id="livesLabel" aria-label="lives"></span></span>
       <span class="stat">Hints <b id="hintsLabel">3</b></span>
@@ -110,12 +182,17 @@
       <span style="flex:1"></span>
       <button class="btn" id="soundBtn" type="button" title="Toggle sound">Sound: on</button>
     </div>
+    <div style="margin-top:10px"><span class="catchip" id="catChip">🌱 Warm-Up · Everyday Things <span class="diff">· Gentle</span></span></div>
     <div class="timerbar"><div class="timerfill" id="timerFill"></div></div>
     <div class="timerlabel"><span id="timerText">60s left this round</span><span>60s per round</span></div>
 
     <div class="progress" id="progressBar" aria-label="word length progress"></div>
-    <div class="wordarea" id="wordArea" aria-label="current word"></div>
+    <div class="wordwrap">
+      <div class="popups" id="popups" aria-hidden="true"></div>
+      <div class="wordarea" id="wordArea" aria-label="current word"></div>
+    </div>
     <div class="msg info" id="message" role="status">Press Start and zap a letter!</div>
+    <div class="hintpreview" id="hintPreview" aria-live="polite"></div>
     <div class="ladder" id="ladder"></div>
 
     <div class="controls">
@@ -136,8 +213,9 @@
         <span class="w">PANTS</span> → zap the P → <span class="w">ANTS</span><br>
         <span class="w">ANTS</span> → zap the S → <span class="w">ANT</span> ✓ round cleared!
       </div>
-      <p>There is often more than one right answer — find your own path. Watch out for <strong>dead ends</strong>: a word with no valid shrink (like <code>JUICE</code> → nothing) means you must <strong>Undo</strong> and try a different letter. A <strong>Hint</strong> shows you one letter that works (−50 points).</p>
-      <p><strong>Scoring:</strong> +100 per shrink, +25 streak bonus per consecutive good zap, +200 plus 5 points per second left when you clear a round. <strong>5 rounds</strong>, 60 seconds each. Run out of time and you lose a life — lose all 3 lives and the game is over. Clear all 5 rounds to win!</p>
+      <p>There is often more than one right answer — find your own path. Watch out for <strong>dead ends</strong>: a word with no valid shrink (like <code>JUICE</code> → nothing) means you must <strong>Undo</strong> and try a different letter. A <strong>Hint</strong> (−50 points, 3 per game) pulses a letter that works and previews the word it leaves behind.</p>
+      <p><strong>The 5 rounds climb in difficulty</strong>, each with its own theme: 🌱 Warm-Up (everyday things, many paths) → 🌿 Nature Trail → 🐾 Animal Kingdom → 🚀 Space &amp; Sky → 🏆 Ray Master Finale (7 letters, often only one winning first zap). A banner announces every round so you always know where you are.</p>
+      <p><strong>Scoring:</strong> +100 per shrink, +25 combo bonus per consecutive good zap (watch the 🔥 streak grow), +30 rare-letter bonus when your zap leaves a word containing J, Q, X, Z, K or V, +200 plus 5 points per second left when you clear a round, and a <strong>+150 PERFECT bonus</strong> for clearing a round with no mistakes and no hints. 60 seconds per round. Run out of time and you lose a life — lose all 3 lives and the game is over. Clear all 5 rounds to win, then earn your rank from Ray Rookie to Grand Shrinker!</p>
     </div>
   </details>
 
@@ -148,20 +226,43 @@
   <div class="card">
     <h2>SHRINK RAY!</h2>
     <p>Your ray gun deletes <strong>one letter</strong> per zap — but what remains must still be a real word. Shrink each word down to <strong>3 letters</strong> to clear the round.</p>
-    <p>5 rounds · 60 seconds each · 3 lives · hints cost 50 points</p>
+    <p>5 themed rounds that climb in difficulty · 60 seconds each · 3 lives · hints cost 50 points</p>
+    <p class="sub">🌱 Warm-Up → 🌿 Nature Trail → 🐾 Animal Kingdom → 🚀 Space &amp; Sky → 🏆 Ray Master Finale</p>
     <p class="sub">Example: PLANETS → PLANTS → PANTS → ANTS → ANT</p>
     <p><button class="btn primary" id="overlayStartBtn" type="button">▶ Start game</button></p>
     <p class="sub">Tip: there is usually more than one correct path. If you hit a dead end, Undo and try another letter.</p>
   </div>
 </div>
 
+<div class="banner" id="roundBanner" hidden>
+  <div class="inner">
+    <div class="rno" id="bannerRound">ROUND 1 OF 5</div>
+    <div class="rcat" id="bannerCat">🌱 Warm-Up</div>
+    <div class="rmeta" id="bannerMeta">Everyday Things · 6 letters · Gentle</div>
+  </div>
+</div>
+
 <div class="overlay" id="endOverlay" hidden>
   <div class="card">
     <h2 id="endTitle">Game over</h2>
+    <div class="ranktitle" id="rankTitle">Ray Rookie</div>
     <p id="endText"></p>
     <div class="bigscore" id="endScore">0</div>
+    <div class="sharegrid" id="shareGrid" aria-label="round results grid"></div>
+    <div class="statgrid">
+      <div class="cell"><b id="statCleared">0/5</b><span>Rounds cleared</span></div>
+      <div class="cell"><b id="statStreak">×0</b><span>Best streak</span></div>
+      <div class="cell"><b id="statZaps">0</b><span>Good zaps</span></div>
+      <div class="cell"><b id="statBest">0</b><span>Best score</span></div>
+    </div>
+    <table class="breakdown" id="breakdownTable" aria-label="per-round breakdown"></table>
     <p class="sub" id="endDetail"></p>
-    <p><button class="btn primary" id="againBtn" type="button">↻ Play again</button></p>
+    <div class="sharebox" id="shareText"></div>
+    <p>
+      <button class="btn" id="copyBtn" type="button">📋 Copy result summary</button>
+      <button class="btn primary" id="againBtn" type="button">↻ Play again</button>
+    </p>
+    <p class="sub">📸 Screenshot this card to share your run with friends!</p>
   </div>
 </div>
 
@@ -170,8 +271,26 @@
 /* SHRINK RAY! — word-shrinking game.
    Dictionary: common English words (lengths 3-7), embedded so the game works fully offline. */
 const WORDS = new Set("aaliyah aaron abandon abba abbey abbott abby abdul abide abigail ability abit able aboard about above abraham abroad absence absent absorb absurd abuse abused abuses abusive acad academy accent accents accept accepts access acclaim accord account accrued acct accused ace acer aces acetate achieve acid acids aclu acme acne acorn acquire acre acreage acres acrobat acronym across acrylic act acta acted acting action actions active activex actor actors actress acts actual acura acute acxiom adam adams adapt adaptec adapted adapter adaptor add added addict adding addison addr address adds adhd adhere adidas adjunct adjust adler admin admins admiral admire admit admits ado adobe adopt adopted adrian adsense adsl adult adults advance advent adverse advert adverts advice advise advised adviser advises advisor adware aerial aero aerobic aerosol aest affair affairs affect affects affirm afford afghan afraid africa african afro after again against age aged ageing agency agenda agendas agent agents ages agile agility aging agnes ago agree agreed agrees agri ahead ahmad ahmed aid aide aided aides aids aim aimed aiming aims air aired aires airfare airline airmail airport airs airsoft airways aisle ajax akin akon akron alabama aladdin alain alameda alamo alan alarm alarms alas alaska alaskan alba albania albany albeit albert alberta alberto albion album albums alcatel alchemy alcohol ale alec alert alerts ales alex alexa alexis alfa alfred algae algebra algeria alias aliases alibaba alibris alice alicia alien aliens align aligned alike alison alito alive all alla allah allan alle alleged allegra allegro allen allergy alley allied allies allison allow allowed allows alloy alloys ally alma almanac almond almost aloe aloha alone along aloud alpha alpine alps already alright also alta altar alter altered alto alton alumni alvin always amanda amateur amazed amazing amazon amber ambient amelia amen amend amended amer america ames amex amherst amid amiga amino ammo ammonia amnesty among amongst amor amos amount amounts amp ampland ample amps amusing anaheim anal analog analogy analyse analyst analyze anarchy anatomy anchor anchors ancient and andale anders andorra andover andre andrea andreas andrew andrews anemia angel angela angeles angelo angels anger angie angle angles anglo angola angry angular angus animal animals anime aniston anita ankle anna annals anne annette annex annie annoyed annual annuity annum anomaly anon another ansi answer answers ant ante antenna anthem anthony anthrax anti antigen antigua antique anton antonio antony ants anxiety anxious anybody anymore anyone anytime anyway anyways apache apart ape apex apis apnic apollo apology apostle apparel appeal appeals appear appears append appl apple apples applet applets applied applies apply appoint approve approx apps april apron apt aqua aquatic aqueous arab arabia arabian arabic arabs arafat arbor arc arcade arcadia arch archer archery archive arctic arden are area areas arena ares argos args argue argued argues arguing argus argv aria arial arid ariel aries arin arise arises arising arizona arm armada armani armed armenia armies armor armored armour arms army arnold aroma arose around arrange array arrays arrest arrests arrival arrive arrived arrives arrow arrows arsenal arsenic art artery arthur article artisan artist artists arts artwork aruba arxiv asap ascii asean ash ashamed ashanti ashes ashford ashland ashlee ashley ashton asia asian asians aside ask asked asking asks asleep asp aspect aspects aspen asphalt aspire aspirin assault assay assays assert asserts asses assess asset assets assign assigns assist assists assoc asst assume assumed assumes assure assured asthma astm aston astoria astra astro astros asus asylum atari ate atheist athena athens athlete athlon atkins atlanta atlas atom atomic atoms atreyu attach attack attacks attain attempt attend attic attn attr attract auburn auch auction audi audible audio audit audited auditor audits audrey audubon august augusta aunt aura aurora aussie aust austin austria auth author authors autism auto autocad autos autumn avail avalon avant avatar avatars avaya avec avenue avenues average avery avian avid avis aviv avoid avoided avoids avon avril await awaited awake award awarded awards aware away awe awesome awful awhile awkward awl axe axel axes axial axis axle aye babe babes babies baby babylon bach back backed backend backing backs backup backups bacon bad badge badger badges badly bag baggage baghdad bags bahamas bahrain baht bail bailey bait baja bake baked baker bakery baking balance balcony bald baldwin bali ball ballad ballard ballet balloon ballot ballots balls balm baltic bamboo ban banana bananas band bands banff bang bangbus bangkok bangor banjo bank banker bankers banking banks banned banner banners banning banquet bans baptism baptist bar barb barbara barber barbie barbuda barcode bard bare barely bargain bark barker barking barley barn barnes barnett barney baron baroque barr barre barred barrel barrels barrett barrier barron barrow barry bars bart barton basal base based basel bases bash basic basics basil basin basins basis basket baskets basque bass bat batch bates bath bathing baths batman baton bats batter battery batting battle battles bauer baxter bay bayer baylor bays bazaar bdsm beach beaches beacon bead beaded beads beam beams bean beanie beans bear beard bearing bears beast beasts beat beaten beating beatles beats beau beauty beaver beavers became because beck becker becky become becomes bed bedding bedford bedroom beds bee beech beef been beer beers bees beetle before beg began begin begins begun behalf behave behind behold beige beijing being beings beirut belarus belfast belgian belgium belief beliefs believe belize belkin bell bella belle bells belly belmont belong belongs beloved below belt belts bench benches bend bender bending beneath benefit bengal benign benin bennett benny benq benson bent bentley benton benz berg bergen berger berlin berlios bermuda bern bernard bernie berries berry bert beside besides best bet beta beth bethany bethel bets betsy better betting betty between beverly beware beyonce beyond bezel bhutan bias biased bib bible bibles bibtex bicycle bid bidder bidders bidding bids bien big bigger biggest bike biker bikes biking bikini bild bilder bill billed billie billing billion bills billy biloxi bin binary bind binder binding binds bingo bins biochem biol biology biomass biopsy bios biotech bipolar birch bird birding birds birth births biscuit bishop bishops bison bissau bistro bit bite bites biting bitmap bitpipe bits bitter bizarre bizkit bizrate black blacks bladder blade blades blah blair blake blame blamed blanc blanca blanco bland blank blanket blanks blast blaster blaze blazer bldg bleed blend blended blender blends bless blessed blew blind blinds bling blink bliss blitz bloc block blocked blocker blocks blog blogger blogs blond blonde blondes blood bloody bloom blooms blossom blow blower blowing blowjob blown blowout blows blue blues bluff blunt blur blush blvd bnet boa board boards boasts boat boating boats bobby boca bodies bodily body boeing bog bogus boil boiled boiler boiling boing boise bold bolivia bologna bolt bolton bolts bomb bombay bomber bombers bombing bombs bond bondage bonded bonding bonds bone bones bonn bonnie bono bonsai bontril bonus bonuses boob boobs boogie book booked booking booklet books bool boolean boom boone boost booster boot booth boots booty border borders bore bored boredom boring boris borland born borne borough borrow bosch bose bosnia boss bosses boston botany both bother bots bottle bottled bottles bottom bottoms bought boulder bounce bound bounded bounds bounty bouquet bout bouvet bovine bow bowel bowen bowie bowl bowling bowls bowman bows box boxed boxer boxes boxing boy boycott boyd boyle boys boyz brace braces bracket brad bradley brady braille brain brains brake brakes branch brand branded brandon brands brandy branson bras brasil brass braun brave braves bravo brazil breach bread breadth break breaker breaks breast breasts breath breathe bred breed breeder breeds breeze bremen brenda brendan brennan brent brett brew brewer brewers brewery brewing brian brick bricks bridal bride brides bridge bridges bridget brief briefly briefs brigade briggs bright bring brings bristol brit britain british britney broad broader broadly brock broke broken broker brokers broncos bronx bronze brook brooke brooks bros brother brought brown browne browns browse browser bruce bruins brunch brunei bruno brush brushed brushes brutal bryan bryant bryce bubble bubbles buck bucket buckle buckley bucks bud buddha buddies buddy budget budgets buds buena buenos buff buffalo buffer buffers buffet buffy bufing bug buggy bugs buick build builder builds built bukkake bulb bulbs bulk bull bulldog bullet bullets bullock bulls bump bumper bun bunch bundle bundled bundles bunk bunker bunny burbank burden bureau burger burgers burgess burial buried burke burkina burma burn burned burner burners burnett burning burns burnt burr burst burt burton burundi bury bus busch buses bush bust busted buster busty busy but butcher butler butt butte butter button buttons butts buy buyer buyers buying buys buzz bye bylaws bypass byrd byrne byron byte bytes cab cabaret cabbage cabin cabinet cabins cable cables cabling cabo cache cached caching cactus cadet caesar cafe cafes cage cages caicos cain cairns cairo cajun cake cakes calc calcium calf calgary calhoun caliber call called caller calling calls calm calorie calvin camaro camden came camel camera cameras cameron camino camp camper campers camping camps campus cams can canada canal canary cancel cancer cancers cancun candid candle candles candy cane canine canned cannes cannon canoe canon canopy cans cant canton canvas canyon cap capable cape capita capital capitol capped capri caps capsule captain caption captive capture car carat caravan carb carbon carbs card cardiac cardiff cardio cards care cared career careers careful carers cares carey cargo caring carl carla carlo carlos carlson carlton carmel carmen carol carole carolyn carp carpet carpets carr carrera carrie carried carrier carries carroll carrot carrots carry cars carson cart carte carter cartier carton cartoon carts carved carver carving cary casa cascade case cases casey cash cashier casino casinos casio casper cass cassidy cast casting castle castles castro casts casual cat catalan catalog catch catcher catches cater cathy cation cats cattle caucus caught causal cause caused causes causing caution cavalry cave caves cavity cayman cctv cdma cdna cdrom cdrw cease ceased cecil cedar ceiling celeb celebs celeron celexa celine cell cellar cello cells celtic cement census cent center centers central centre centred centres centric centro cents century ceramic cereal cern cert certain certify cest cette chad chain chains chair chaired chairs chalet chalk chamber champ champs chance chances chanel change changed changer changes channel chaos chaotic chap chapel chapman chapter char charge charged charger charges charity charles charlie charm charmed charms chars charset chart charter charts chase chaser chasing chassis chat chateau chatham chats chatter chavez cheap cheaper cheat cheats check checked checker checks cheek cheeks cheer cheers cheese chef chefs chelsea chem chemist chen cheney cheng chennai cheque cheques cher cherry cheryl chess chest chester chevy chew chiang chic chicago chick chicken chicks chico chief chiefs child childs chile chilean chili chill chimney chin china chinese ching chip chips chipset chit chloe choice choices choir choose chooses chop chopped chopper choral chord chords chorus chose chosen chow chris christ christi christy chrome chronic chubby chuck chung chunk church cialis ciao ciara cider cigar cigars cimel cindy cinema cinemas circa circle circles circuit circus cisco cite cited cites cities citing citizen citrix citroen citrus city civic civil clad claim claimed claims clair claire clam clamp clamps clan clancy clapton clara clare clarify clarion clarity clark clarke clash class classes classic classy claude claudia claus clause clauses claw clay clayton clean cleaned cleaner cleanup clear cleared clearer clearly clears clement clemson clergy clerk clerks clever clic click clicked clicks client clients cliff cliffs clifton climate climax climb climbed clin clinic clinics clint clinton clip clipart clips clit clive clock clocks clone clones cloning close closed closely closer closes closest closet closing closure cloth clothes cloud clouds cloudy clover clown club clubs clue clues cluster clutch clutter clyde cmos cnet coach coaches coal coarse coast coastal coaster coat coated coating coats coaxial cob cobalt cobb cobra coca cocaine cock cockpit cocks coco cocoa coconut cocos cod code codec coded codes coding cody coed coffee coffin cog cohen cohort coil coin coins coke cola cold cole coleman coli colin coll collage collar collars collect colleen college collier collins cologne colon colonel colony color colored colors colour colours colt colts column columns coma comb combat combine combo comcast come comedy comes comet comfort comic comics coming comm comma command comment commit commits common commons commute como comoros comp compact company compaq compare compass compete compile complex comply compose compost compton compute con conan concept concern concert concise concord cond condo condom condoms condos conduct conduit cone conf confess config confirm conform congo conn connect connie connor conquer conrad cons consent conserv consist console const constr consult consume cont contact contain content contest context contour contra contrib control convert convex convey conway cook cooke cooked cooker cookers cookie cookies cooking cooks cool cooled cooler coolers coolest cooling coolpix coop cooper cop cope copied copier copiers copies coping copper cops copy copying coral corba cord cords core corel cores corey cork corn cornell corner corners corning corona corp corps corpse corpus corr correct corrupt corsair cortex cory cosmic cosmos cost costa costing costly costs costume cote cottage cotton couch cough could council counsel count counted counter country counts county coup coupe couple coupled couples coupon coupons courage courier course courses court courts cousin cousins couture cove cover covered covers covert cow coward cowboy cowboys cows coy coyote cozy cpan cpus crab crack cracked cracker cracks cradle craft crafted crafts craig cramer crane crank crap craps crash crashed crashes crate crater crawl crazy cream creamy create created creates creator credit credits creed creek creep creepy creme creole crest crete crew crews crib cricket cried cries crime crimes crimson crises crisis crisp critic critics croatia crochet croix cron crooked crop crops crosby cross crosse crossed crosses crow crowd crowded crowds crown crowne croydon crucial crude cruel cruelty cruise cruiser cruises crunch crusade crush crushed crust cruz cry crying crypt crypto crystal ctrl cub cuba cuban cube cubes cubic cubs cue cues cuff cuisine cult culture cumbria cumming cumshot cup cups curb cure cured curious curl curling curly current curry curse cursed cursor curtain curtis curve curved curves cushion custody custom customs cut cute cutie cutlery cuts cutter cutters cutting cvsroot cyan cyber cycle cycles cyclic cycling cyclone cygwin cymru cynthia cypress cyprus cyrus czech dab dad daddy dade dads daemon daewoo daily dairy daisy dakota dale dallas dalton daly dam damage damaged damages dame damien damn damned damon damp dams dana dance dancer dancers dances dancing dane danger dangers daniel daniels danish danny dans dansk dante darby dare darfur daring dark darker darling darn darren dart darth darts darwin dash dashed data dataset date dated dates dating datum dave david davies davis dawn dawson day daycare days daytime dayton daytona dblp dead deadly deaf deal dealer dealers dealing deals dealt dean dear death deaths debate debates debbie debian debit deborah debra debris debt debtor debts debug debut decade decades decal decals decatur decay decent decide decided decides decimal deck decker decks declare decline deco decoder decor decree deed deeds deemed deep deeper deepest deeply deer deere default defeat defect defects defence defend defense deficit define defined defines degree degrees delay delayed delays delete deleted delhi deli delight deliver dell della delle delphi delta deluxe demand demands demi demo demon demons demos dems demux den denial denied denies denim denis denise denmark dennis denny denon denote denoted denotes dense density dent dental dentist denton denver deny denying depart depeche depend depends deploy deposit depot dept depth depths deputy derby derek derive derived desc descent desert deserve design designs desire desired desires desk deskjet desks desktop despair despite dessert destiny destroy detail details detect detects deter detox detroit deutsch devel develop deviant device devices devil devils devised devon devoted dew dewalt dewey dexter dhcp dhtml diablo diagram dial dialing dialog dialup diamond diana diane diaper diapers diaries diary diaz dice dicke dickens dickson did didnt didrex die diecast died diego dies diesel diet dietary diets diff differ differs diffs diffuse dig digest digg digging diggs digi digimon digit digital digits dignity dildo dildos dilemma dillon diluted dim dimage dime dimm din dinar dine diner diners ding dining dinner dinners dino diocese diode dion dior dioxide dip diploma dire direct directs directv directx dirk dirt dirty disable disc discard disco discs discuss disease dish dishes disk disks dislike dismiss disney display dispose dispute dissent dist distant ditch diva dive diver divers diverse divide divided divine diving divorce divx dixie dixon dmoz docbook dock docket docking docs doctor doctors docume dodge dodgers does doesnt dog dogg dogs doing dolby dolce doll dollar dollars dolls dolly dolphin domain domains dome dominic domino donald donate donated done dong donkey donna donor donors donovan dont doom doomed door doors dooyoo doppler dora dorado doris dorm dorothy dorset dosage dose doses dot dots dotted double doubled doubles doubt doubts doug dough doughty douglas dove dover down downing downs doyle dozen dozens draft drafted drafts drag dragged dragon dragons drain drained drake dram drama dramas drank draper draw drawer drawers drawing drawn draws dread dream dreamed dreams dreamy dresden dress dressed dresser dresses drew dried drift drill drilled drills drink drinks drip drive driven driver drivers drives driving drop dropped drops drought drove drug drugs drum drummer drums drunk drunken drupal dry dryer dryers drying dual duane dubai dubbed dublin duck ducks duct dude dudley due duel dues duff dug duke dukes dull duluth duly dumb dummies dummy dump dumped dumping duncan dundee dune dunes dungeon dunlop dunn dunno duplex dupont durable durango durban durham during dusk dust dustin dusty dutch duties duty dvds dwarf dwell dwight dyer dyes dying dyke dylan dynamic dynasty dyson each eager eagle eagles ear earl earlier early earn earned earnest earning earns earring ears earth ease easier easiest easily east easter eastern eastman easton easy eat eaten eater eating eaton eats ebay ebony ebook ebooks ecard ecards echo echoes eclipse ecology econ econo economy ecstasy ecuador eddie eddy eden edgar edge edges edible edison edit edited edith editing edition editor editors edits edmund educ educate edward edwards edwin eel effect effects effort efforts egg eggs ego egypt eight eighth eighty eileen eine either elaine elapsed elastic elbow elder elderly elders eleanor elec elect elected electra electro elegant elem element elena eleven elf elgin elijah eliot elisa elite eliza elk ella elle ellen elliot elliott ellis elm else elton elvis emacs email emailed emails embassy embl emblem embrace embryo embryos emerald emerge emerged emerges emerson emily eminem eminent emma emory emotion emperor empire empires employ employs empower empty emu emule enable enabled enables enacted enamel encarta encode encoded encoder encore end ended endif ending endless endorse ends endure enemies enemy energy enfield enforce engage engaged engine engines engl england english enhance enjoy enjoyed enjoys enlarge enom enough enquire enquiry enroll enron ensure ensures enter entered enters entire entity entre entries entropy entry enum environ envy enya enzyme enzymes epic episode epoch epoxy epsilon epson epstein equal equally equals equine equip equity era erase erect erected eric erica erie erik erin eritrea ernest ernie ernst erosion erotic erotica erotik error errors escape escaped escapes escort escorts escrow espanol espn essay essays essence essex esta estate estates este esteem esther estonia eternal ethan ethanol ether ethical ethics ethnic eugene eureka euro europa europe euros eval evan evans eve evelyn even evening evenly event events ever everest everett every evident evil evite evolve evolved ewe exact exactly exam examine example exams exceed exceeds excel except excerpt excess excise excite excited excl exclude excuse excuses exec execute exempt exeter exhaust exhibit exif exile exim exist existed exists exit exits exodus exotic expand expands expasy expat expect expects expedia expense expert experts expire expired expires expiry explain explode exploit explore expo export exports expose exposed express extend extends extent extern extra extract extras extreme eye eyed eyes eyewear ezekiel ezine ezra fable fabric fabrics face faced faces facial facials facing fact faction factor factors factory facts factual faculty fad fade faded fading fail failed failing fails failure faint fainter fair faire fairfax fairies fairly fairs fairy faith fake fakes falcon falcons fall fallen falling falls false fame family famous fan fancy fans fantasy faqfaq faqs far fare fares fargo farm farmer farmers farming farms faroe farrell farther fashion faso fast faster fastest fat fatal fate father fathers fatigue fats fatty faucet faucets fault faults faulty fauna faux fave favor favored favors favour fax faxes fayette fear feared fears feast feat feather feature federal fedex fedora fee feed feeder feeders feeding feeds feel feeling feels fees feet felix fell fellow fellows felony felt fema female females femdom femme fence fences fencing fend fender feng feof fern ferrari ferries ferris ferry fertile fest festive fetal fetch fetisch fetish fetus fever few fewer fgets fiat fiber fibers fibre fiction fiddle field fields fiend fiends fierce fiery fiesta fifa fife fifteen fifth fifty fig fight fighter fights figs figure figured figures fiji file filed files filing filings fill filled filler filling fills film filme filmed filming films filter filters filth filthy fin final finale finally finals finance finch find finder finding findlaw finds fine fined finely finepix fines finest finger fingers finish finite finland finn finnish fins fiona fir fire firearm fired firefly firefox fires firing firm firmly firms first firstly fiscal fischer fish fisher fishery fishes fishing fist fisting fit fitness fits fitted fitting five fix fixed fixes fixing fixture flag flags flair flame flames flaming flap flare flash flashes flat flatbed flats flavor flavors flavour flaw flawed flaws flea fled flee fleece fleet fleming flesh flew flex flick flickr flies flight flights flint flip flirt float flock flood flooded floods floor floors flop floppy flora floral flores florida florist flour flow flower flowers flowing flown flows floyd flu fluffy fluid fluids flush flute flux fly flyer flyers flying flynn foam focal focus focused focuses fog foia foil fold folded folder folders folding folds foley foliage folio folk folks follow follows fomit fond font fonts food foods fool foolish fools foot footage footer footjob for forbes force forced forces forcing ford fore foreach foreign foreman forest forests forever forex forge forged forget forgive forgot fork forks form forma formal format formats formed former forming forms formula forrest fort forte forth fortran fortune forty forum forums forward fossil fossils foster foto fotos fought foul found founded founder foundry four fourier fourth fowler fox fprintf fragile frame framed frames framing fran franc france frances francis franco francs frank frankie frankly franz fraser frau fraud frauen fread freak freaks fred freddie free freebsd freed freedom freely freeman freeway freeze freezer freight fremont french frenzy freq fresh freshly fresno frey friday fridays fridge fried friend friends fries fringe fritz frog frogs from front frontal fronts frost frozen fruit fruits fuckers fuckin fucks fudge fuel fuels fuji fujitsu fulfil fulfill full fuller fully fulton fun func fund funded funding funds funeral fungal fungi funk funky funny fur furious furnace furnish furry further fury fuse fusion futuna future futures fuzzy gabon gabriel gadget gadgets gaelic gage gagged gail gain gained gaining gains gala galaxy gale galerie galileo gallery gallon gallons galore gals galway gambia gamble game gameboy gamer gamers games gamespy gaming gamma gandhi gang gangs gannett gap gaps garage garages garbage garcia garde garden gardens gardner garland garlic garment garmin garner garnet garrett garth gartner gary gas gases gasket gastric gate gates gateway gather gatwick gauge gauges gauteng gave gavin gays gaza gaze gazette gcse gear geared gears geek geeks geforce geile geisha gem gemini gems genbank gender gene general generic genes genesis genetic geneva genie genital genius genome genomic genre genres gentle gently gentoo genuine genus geoff geology georg george georges georgia gerald gerard german germans germany gerry gesture get getaway gets getting getty ghana ghetto ghost ghosts giant giants gibbs gibson giclee gifs gift gifted gifts gig gigabit gigs gilbert giles gill gilmore gimp gin gina ginger giorgio girl girls give given gives giving glacier glad gladly glamour glance gland glasgow glass glasses glazed glazing glen glenn glibc glide glimpse glitter global globe globes gloria glory gloss glossy glove gloves glow glowing glucose glue gmail gmbh gnome gnu goal goals goat goats goblet goddess gods goes goggles goin going gold golden goldman golf golfers golfing gomez gone gong gonna good goodbye goodies goodman goods goodwin google goose gordon gore gorge gorilla gospel gossip got goth gothic goto gotta gotten gould gourmet govern govt gown gowns gprs grab grabbed grabs grace grad grade graded graders grades grading gradual grafton graham grain grains gram grammar grams gran granada grand grande grandma grange granite granny grant granted grants grape grapes graph graphic graphs gras grasp grass gratis gratuit grave gravel graves gravity gray grazing grease great greater greatly greece greed greedy greek greeks green greene greens greet greeted greg gregg gregory grenada grep grew grey grid grief griffin grill grille grilled grills grim grin grind grinder grip grips grizzly grocery groom groove groovy gross ground grounds group grouped groups grove grow grower growers growing grown grows growth guam guard guards gucci guess guest guests guiana guide guided guides guiding guild guilt guilty guinea guitar guitars gulf gull gum gun gundam guns gupta guru gut guts guy guyana guys gwen gyms gypsy gzip haas habit habitat habits hack hacked hacker hackers hacking hacks had hague haha hahn hail hair haired hairs hairy haiti haitian hale half halfway halifax hall halls halo halogen halt ham hama hamas hamburg hamlet hammer hammond hampton hancock hand handbag handed handel handful handjob handle handled handler handles hands handset handy hang hanger hanging hangs hank hanna hannah hanoi hanover hans hansard hansen hanson happen happens happier happily happy harbor harbour hard harder hardest harding hardly hardy hare harlem harley harm harman harmful harmony harness harold harp harper harriet harris harry harsh hart hartley harvard harvest harvey has hasbro hash hassle hast hat hatch hate hated hates hath hatred hats haul haunted haute havana have haven having havoc hawaii hawk hawkins hawks hay hayden hayes haynes hays hayward hazard hazards haze hazel hdtv head headed header headers heading heads headset heal healing health healthy heap hear heard hearing hears heart hearted hearts heat heated heater heaters heath heather heating heaven heavens heavier heavily heavy hebrew hebrews heck hector hedge heel heels hehe heidi height heights heinz held helen helena helium helix hell hello helm helmet helmets help helped helper helpers helpful helping helps hemp hen hence hendrix henri henry hentai her herald herb herbal herbert herbs herd here hereby herein herman hero heroes heroic heroin herpes herring hers herself hershey hertz hess hewitt hewlett hey hickory hicks hid hidden hide hides hiding hier hifi higgins high higher highest highly highs highway hike hiking hilary hill hillary hills hilton him himself hindi hindu hinge hinges hint hints hip hipaa hips hire hired hires hiring his hist history hit hitachi hitch hitler hits hitting hklm hmmm hobart hobbies hobbs hobby hockey hoffman hog hogan hogtied hold holdem holden holder holders holding holds hole holes holiday holland hollow holly holmes holster holt holy home homer homes homme homo honda honest honesty honey hong honor honored honors honour honours hood hooded hoodia hoodie hoods hook hooked hooker hooks hoop hoops hoover hop hope hoped hopeful hopes hoping hopkins hopper horde horizon hormone horn horns horny horror horse horses horton hose hospice host hostage hosted hostel hostels hostile hosting hosts hot hotel hoteles hotels hotjobs hotline hotmail hotspot hottest hottie hotwire hound hour hourly hours house housed houses housing houston how howard howe howell however howto href hsbc htdocs html http httpd https huang hub hubbard hubs hudson hue hug huge hugh hughes hugo hugs hulk hull hum human humane humans humble hummer humor humour hundred hung hungary hunger hungry hunk hunks huns hunt hunter hunters hunting hurley huron hurry hurt hurting hurts husband hush huskies husky hussein hustle hustler hut hvac hyatt hybrid hyde hydro hygiene hymn hype hyper hyundai ibid ibis ibiza ibook icann ice iceland icon icons idaho idea ideal ideally ideals ideas idiot idiots idle idol ieee ietf ifdef ignore ignored igor ill illegal illicit illness ilug imac image imagery images imagine imaging imap imdb immense immune impact impacts implant implied implies imply import imports impose imposed impress imprint improve impulse inbound inbox incense incest inch inches incl include income incomes incubus incur indeed index indexed indexes indi india indian indiana indians indices indie indies indigo indo indoor indoors induce induced indy infant infants infect info infocus inform informs infos infousa ingram inhibit init initial injured injury ink inkjet inks inland inlet inline inlog inmate inmates inn inner inning innings inns input inputs inquire inquiry insane insect insects insert inserts insest inside insider insight insist insists inspect inspire inst install instant instead insulin insult insure insured insurer intact intake integer intel intend intends intense intent inter interim intern intl into intra intro invalid inverse invest invite invited invites invoice invoke invoked involve inward iomega ion ionamin ionic ions iowa ipaq ipod ipods ipsec ipswich iran iranian iraq iraqi iraqis ireland irene iris irish iriver iron ironic ironing irons irony irvine irving irwin isaac isabel isaiah isbn isdn isis islam islamic island islands isle isles isnt isolate isps israel israeli issn issue issued issuer issues issuing isuzu italia italian italic italy item items ithaca its itself itunes ivan ivoire ivory ivtools jabber jack jacket jackets jackie jacking jackpot jacks jackson jacob jacobs jacques jacuzzi jade jaguar jail jakarta jake jam jamaica james jameson jamie jams jane janeiro janet janice janis january japan jar jared jargon jars jarvis jasmine jason jasper java jaw jaws jays jazz jboss jdbc jealous jean jeanne jeans jedi jeep jeeves jeff jeffrey jelly jelsoft jenkins jenna jenny jensen jeremy jerk jerking jerome jerry jersey jerseys jess jesse jessica jessie jesus jet jets jeux jewel jewelry jewels jewish jews jigsaw jihad jill jimi jimmy jingle jira jive joan joanna joanne joaquin job jobs jockey joel joey jog johan johann john johnny johns johnson join joined joining joins joint jointly joints jojo joke jokes jolie jolla jolly jonah jonas jones jong joomla joplin jordan jorge jose josef joseph josh joshua jour journal journey jovi joy joyce jpeg juan jubilee judaism judd jude judge judged judges judging judith judy jug juice juices juicy jukebox jules julia julian julie juliet julio julius july jumbo jump jumped jumper jumping jumps june jung jungle junior juniors juniper junk jupiter jury just justice justify justin jut kaiser kane kansas kanye kaplan kappa kara karaoke karate karen karl karma kart kashmir kate kathryn kathy katie katrina katy katz kauai kaufman kayak kazaa kbps kbytes keeling keen keep keeper keeping keeps keg keith kelkoo keller kelley kellogg kelly ken kendall kennedy kennel kenneth kenny keno kent kenwood kenya kept kerala kern kernel kernels kerr kerry kettle kevin key keygen keynes keynote keypad keys keyword khan kick kicked kicking kicks kid kidding kidney kids kiev kijiji kill killed killer killers killing kills kin kinase kind kinda kindly kinds kinetic king kingdom kings kinky kiosk kirby kirk kirsten kiss kissed kisses kissing kit kitchen kite kits kitten kittens kitts kitty kiwi klaus klein knee knees knew knife knight knights knit knives knob knobs knock knocked knot knots know knowing knowles known knows knox kobe koch kodak kona kong konica kontakt kool korea korean korn kosher kosovo kraft kramer kris krishna kristen kristin kruger kuala kudoz kumar kung kurdish kurt kuwait kyle kylie kyocera kyoto lab label labeled labels labor labour labs lace lack lacked lacking lacks lad ladder ladders laden ladies lady ladyboy lag lagoon laguna laid lake lakers lakes lama lamar lamb lambda lambert lame lamp lamps lance land landed landing lands lane lanes lang lange langley lanka lansing lantern laos lap laps laptop laptops lara large largely larger largest largo larry lars larsen larson larvae laser lasers lasik last lasted lasting lastly lasts latch late lately latency latent later lateral latest latex latin latina latinas latino latter lattice latvia latvian laugh laughed laughs launch laundry laura laurel lauren laurent laurie lava lavigne law lawful lawn laws lawson lawsuit lawyer lawyers lay layer layered layers laying layout layouts lays layup lazy ldap lead leader leaders leading leads leaf leaflet league leagues leah leak leakage leaks lean leaning leap learn learned learner learns learnt lease leased leases leasing least leather leave leaves leaving lebanon lecture ledger leds leeds left leg legacy legal legally legend legends legion lego legs lehigh leica leigh leipzig leisure lemma lemon lena lend lender lenders lending length lengths lengthy lennon lenny lenox lens lenses lent leon leonard leone leopard leroy lesbian lesbo lesbos lesions leslie lesotho less lesser lesson lessons lest lester let lethal letras lets lett letter letters letting lettuce level levels lever levi levin levine levitra levy lewis lexar lexicon lexmark lexus liable liaison liam liar libby libc liberal liberia liberty library libs libstdc libtool libya libyan licence license lick licking lid lie lied lien liens lies lieu life lift lifted lifting lifts ligand light lighted lighter lightly lights like liked likely likes liking lilac lilies lillian lilly lily lima limb limbs lime limit limited limits limo limp lincoln linda linden lindsay lindsey line lineage linear lined linen linens liner liners lines lineup ling lingere lining link linkage linked linker linkin linking links linksys linn linus linux lion lionel lions lip lipid lipitor lips liquid liquids liquor lira lisa lisbon lisp list listed listen lister listing lists lit lite liter literal lithium litre litres litter little live livecam lived lively liver lives livesex living lizard lloyd load loaded loader loading loads loan loans lobby lobster local locale locally locals locate located locator loch lock locke locked locker locking locks locus lodge lodged lodges lodging loft log logan logged logger logging logic logical login logo logon logos logout logs lohan lois lola lolita lolitas london lone lonely long longer longest look looked looking lookout looks lookup loop loops loose loosely lopez lord lords lore loren lorenzo lori lortab lose loser losers loses losing loss losses lost lot lotion lots lottery lotto lotus loud louis louise lounge love loved lovely lover lovers loves loving low lowe lowell lower lowered lowest lows loyal loyalty loyola lubbock lucas lucent lucia luck luckily lucky lucy ludwig luggage luis luke lulu lumber lump lumpur luna lunar lunch lund lung lungs lure lush lust luther luton luxury lycos lydia lying lyme lymph lynch lynn lynne lynx lyon lyons lyric lyrics macau mach machine mack mackay macon macos macro macros macs macy mad madam madame madden made madison madness madonna madrid maestro mafia mage magenta maggie magic magical magna magnet magnets magnum mags maid maiden mail mailbox mailed mailer mailing mailman mails mailto main mainly mains mais maize majesty major majors make maker makers makes makeup making malaga malaria malawi malay malcolm male males mali malibu mall malls malone malta maltese malware mama mambo mammals mammoth man mana manage managed manager manages mandate mandy manga mango mania manila mankind mann manner manners manning manor mans mansion manson mantle manual manuals manuel manure many maori map maple mapped mapping maps mara marble marc marcel march marcia marco marcos marcus mardi mare margin margins maria mariah marian mariana marie marilyn marin marina marine mariner marines marino mario marion marital mark marked marker markers market markets marking marks markup markus marley marlin maroon marquis married marrow marry mars marsh marshal mart martha martial martin martini marty marvel marvin marx mary mask masks mason masonry mass massage masses massey massive mast master masters mastery mat match matched matches mate mateo mates math maths mating matlab matrix mats matt matte matter matters matthew mature maui maureen maurice maven maxi maxim maximal maximum maxtor maxwell may maya maybe mayen mayer mayhem mayo mayor mayotte mazda maze mbps mcafee mcbride mccain mccoy mcgee mcgill mcgraw mcguire mclaren mclean mcmahon mcse mcsg mead meade meadow meadows meal meals mean meaning means meant measure meat meats medal medals medford media median medical medina medium medley medline meds meet meeting meets meetup mega megan mehr melanie melinda melissa mellon melody melt melted melting melvin member members memo memoir memoirs memory memphis men menace mens ment mental mention mentor mentors ments menu menus mercer merck mercury mercy mere merely merge merged merger mergers merging meridia merit merits merlin mermaid merriam merrill merry mesa mesh mess message messiah messy met meta metal metals meter meters meth methane method methods methyl metre metres metric metrics metro mets mexican mexico meyer mgmt miami micah mice michael michel michele mick mickey micro micron middle middot midget midi midland midst midtown midway midwest mifflin might mighty migrant migrate miguel mike mikes milan milano mild mile mileage miles milf milford milfs militia milk mill miller milling million mills milton mime mimi mind minded minds mine miner mineral miners mines ming minh mini minimal minimum mining minnie minolta minor minors mins mint minus minute minutes mips mira miracle mirage miranda miriam mirror mirrors misc misery miss missed misses missile missing mission missy mist mistake mister misty misuse mitch mix mixed mixer mixers mixes mixing mixture mob mobil mobile mobiles moby mock modal mode model modeled models modem modems modern modes modest modify mods modular module modules moines moist mojo mold molded molding moldova mole molly mom moment moments momma mommy moms mona monaco monarch monday mondays monde mondo money monica monies monitor monk monkey monkeys monks mono monroe monster mont montana monte month monthly months monty mood moody moon moore moose mop moral morale morales moran more morgan mormon morning morocco morris morrow morse mortal mortar morton mosaic moscow moses mosque moss most mostly motel motels mother mothers motif motion motions motive motives motley moto motor motors motto mound mount mounted mounts mouse mouth movable move moved mover movers moves movie movies moving mozart mozilla mpeg mpegs mpls mrna msdn msds msgid msgstr msie msnbc msrp much mud muddy mueller mug mugs mule muller multi mumbai mummy mundo munich murder murders murphy murray muscle muscles muse museum museums music musica musical musik musings muslim muslims must mustang mustard mutant mutants mute mutual muze myanmar myers myriad myrtle myself mysimon myspace mysql mystery mystic myth myths nabble nach nadu nag nail nails nairobi naive naked name named namely names namibia naming nancy nanny nano naomi nap napa naples napster narnia narrow nasa nasal nascar nasdaq nash nassau nasty natal natalie natasha nate nathan nation nations native natives natl nato natural nature naughty nauru nausea navajo naval navy nazi nazis ncaa ncbi neal near nearby nearest nearly neat neck need needed needing needle needles needs needy neglect negro neil neither nelly nelson nemo neon nepal nephew neptune nerd nero nerve nerves nervous ness nest nested nesting net netbsd netgear nets netware network neural neurons neutral neutron nevada never neville nevis new newark newbie newbies newborn newbury newer newest newly newman newport news newton next nextag nextel nexus ngos nguyen niagara nice nicely niche nichols nicht nick nickel nicolas nicole nielsen nifty nigel niger nigeria night nightly nights nike nikki nikon nil nile nimh nina nine ninety ninja ninth nip nipple nipples nirvana nissan nist nite nitrate nitro niue nixon noaa noah nobel noble nobody nod nodded node nodes noel noir noise noisy nokia nolan nominal nominee none noodles noon nope nor nora nord nordic norfolk norm norma normal norman norms norris nortel north norton norway norwich norwood nose not notable notably notch note noted notes nothing notice noticed notices notify noting notion notions notre noun nous nouveau nova novel novell novels novelty novice novo now nowhere nozzle ntsc nuclear nuclei nucleic nucleus nude nudes nudist nudists nudity nuevo nuggets nuke null number numbers numeric nunavut nurse nursery nurses nursing nut nuts nutten nvidia nylon nylons nyse oahu oak oakland oakley oaks oakwood oar oasis oat oath obese obesity obey object objects obliged oblique obscene obscure observe obtain obvious occult occupy occur occurs ocean oceania oceanic oceans oclc octave octet october odbc odd odds oder odessa odor odyssey oecd off offence offense offer offered offers office officer offices offline offs offset often ogden ohio ohm oil oils okay old older oldest oldham oldies olds olive oliver olivia olivier olsen olson olympia olympic olympus omaha oman omar omega omit omitted omni onboard once one ones oneself ongoing onion onions online only onset onsite ontario onto onwards onyx oops opal opaque open openbsd opened opener opengl openid opening openly opens opera operate opinion oppose opposed oprah opt opted opteron optic optical optics optimal optimum option options opus oracle oral orange orb orbit orbital orbitz orchard orchid order ordered orders ore oregon organ organic organs orgasm orgasms orgies orgy orient orig origin origins orioles orion orlando orleans orphan ortho osaka osama osborne oscar osha oslo ostg other others otis ottawa otter otto ottoman ought ounce ounces our ours out outback outcome outdoor outer outfit outfits outing outkast outlaw outlet outlets outline outlook outpost output outputs outs outside outward oval ovarian oven ovens over overall overlap overlay overly oversee owed owen owens owing owl owls own owned owner owners owning owns oxford oxide oxley oxygen oyster ozone pablo pace paced pacific pack package packard packed packers packet packets packing packs pact pad padded padding paddle paddy padres pads pagan page pager pages pagina paging paid paige pain painful pains paint painted painter paints pair paired pairs pal palace palau pale palette pallet palm palma palmer palmone palms palo pals pamela pan panama panda pane panel panels panic pans pant pantera panther pantie panties pants panty paolo papa paper papers papua par para parade paradox paragon param parcel parcels pardon parent parents parfum paris parish parity park parked parker parking parks parkway parody parole parrot parse parser parsing parsons part partial parties partly partner parts party pascal paso pass passage passed passes passing passion passive past pasta paste pastel pastor pastry pasture pat patch patches patent patents path paths pathway patient patio patrick patriot patrol patron patrons pattern patti patton patty paul paula pauline paulo pause paved paving paw paxil pay payable payday paying payload payment payne payout payouts paypal payroll pays pcmcia pcos pdas pdfs pea peace peach peacock peak peaks peanut peanuts pear pearce pearl pearls pearson peas peck pedal pedals pedro peeing peek peel peer peers pegasus peggy pelican pen penalty pencil pencils pendant pending penguin penis penn penny pens pension pentax pentium people peoples peoria pepper peppers pepsi peptide per percent percy perez perfect perform perfume perhaps period periods perkins perl permit permits perry pers persia persian persist person persons perth peru peso pesos pest pests pet pete peter peters petit petite petrol pets petty peugeot pewter pfizer pgsql phantom pharma phase phases phat phelps phil philip philips phillip philly phoenix phone phones photo photon photos phpbb phrase phrases phuket phyllis phys physics physiol pianist piano piazza picasso pick picked picking picks pickup picnic pics picture pie piece pieces pier pierce pierced pierre pies pig pigeon pigment pigs pike pilates pile piles pilgrim pill pillar pillars pillow pillows pills pilot pilots pimp pin pinball pinch pine pines ping pink pins pint pioneer pipe piper pipes piping piracy pirate pirates piss pissed pissing pistol pistols piston pistons pit pitbull pitch pitched pitcher pits pitt pity pivot pixar pixel pixels pizza place placebo placed places placing plague plaid plain plains plan planar plane planes planet planets planned planner plano plans plant planted plants plaque plaques plasma plaster plastic plat plate plateau plated plates plato play playa playboy played player players playful playing playoff plays plaza plea please pleased pledge pledged plenary plenty plone plot plots plug plugged plugin plugins plugs plum plump plunge plural plus plush pluto ply pmid pocket pockets pod podcast poem poems poet poetic poetry poets pogo point pointe pointed pointer points poised poison pokemon poker poland polar pole poles police policy polish polite polk poll pollen polling polls polly polo polski poly polymer pond ponds pong pontiac pony pooh pool poole pools poor poorest poorly pop popcorn pope popped poppy pops popular popup porch pork porsche port portage portal portals porter portion porto ports pose posed poses posing posix possess post postage postal posted poster posters postfix posting posts posture pot potato potent pots potter pottery pouch poultry pound pounds pour poured pouring poverty powder powell power powered powerpc powers prac prada pradesh prague prairie praise praised pratt pray prayer prayers praying precise predict preface prefer prefers prefix prelude premier premise premium prep prepaid prepare pres present preset presley press pressed presses preston preteen pretend pretty prev prevail prevent preview prey price priced prices pricing pride pries priest priests prima primary prime primer prince princes print printed printer printf prints prior prism prison prisons privacy privat private prix prize prizes prob probate probe probes probing problem proc proceed process prod produce product prof profile profit profits prog program project prolyte prom promise promo promote prompt prompts prone proof proofs prop propane proper prophet propose props pros prose prot protect protein protest proto proton proud proudly prov prove proved proven proves provide proving provost proxy prozac prudent prweb pry psalm psalms pseudo psychic psycho pub publ public publish pubmed pubs pudding pueblo puerto puff puffy pull pulled pulling pulls pulp pulse pulses puma pump pumped pumping pumpkin pumps punch pundit punish punjab punk punt punta pupil pupils puppet puppets puppies puppy purdue pure purely purity purple purpose purse purses pursue pursued pursuit push pushed pushes pushing pussies put putin putnam puts putting puzzle puzzles pyramid python qaeda qatar quad quake qualify quality quan quantum quark quarry quart quarter quartet quartz quasi quay quebec queen queens queer queries query quest queue quick quicker quickly quiet quietly quilt quilts quincy quinn quinta quit quite quiz quizzes quorum quot quota quote quoted quotes quoting qwest rabbi rabbit rabbits race racer races rachel racial racing racism racist rack racks radar radeon radial radiant radical radio radios radius rafael rafting rag rage raging raid raider raiders rail rails railway rain rainbow rains rainy raise raised raises raising rake raleigh rally ralph ram rama ramada ramon ramones ramp ramps rams ramsey ran ranch rancho rand randall random randy rang range ranged ranger rangers ranges ranging rank ranked ranking ranks rant rants rap rape raped raphael rapid rapidly rapids rare rarely rash rat rate rated rates rather rating ratings ratio ratios raton rats rave raven ravens raw ray raymond rays razor razr reach reached reaches react reactor read reader readers readily reading readme reads ready reagan real realise realism reality realize really realm realms realtor realty reap rear reason reasons rebate rebates rebecca rebel rebels reboot rebound rebuild rebuilt recall recalls recap receipt receive recent recess recipe recipes recon record records recover recruit rectal recycle red redeem redhat redhead redmond reds reduce reduced reduces redwood reebok reed reef reel reels reese reeves refer referee refers refill refills refine refined reflect reflex reform reforms refrain refresh refuge refugee refund refunds refusal refuse refused refuses regain regal regard regards reged regency regent regents reggae regime regimen regimes regina region regions regis regret regs regular rehab reich reid reign reiki reilly reits reject rejects relate related relates relax relaxed relay relays release relied relief relies relieve reload rely relying remain remains remake remark remarks remedy remind reminds remix remote removal remove removed remover removes renal rename renamed renault render renders rene renee renew renewal renewed reno rent rental rentals rented renting rents repair repairs repay repeal repeat repeats repec replace replay replica replied replies reply report reports reprint reps request require resale rescue rescued reserve reset resets reside resides residue resign resin resist resize resolve resort resorts resp respect respond rest restart resting restore rests result results resume resumed resumes retail retain retains retire retired retreat retro return returns reunion reuse reuters reveal reveals revenge revenue reverse review reviews revise revised revival revoked revolt reward rewards rewrite reyes rfid rhino rhode rhodes rhymes rhythm rhythms rib ribbon ribbons ribs rica rican ricardo rice rich richard richer riches richest richie richter rick ricky rico ricoh rid riddle ride rider riders rides ridge riding rifle rifles rig right rightly rights rigid rihanna riley rim rims ring ringer ringing rings rinse riot rip ripe ripencc ripley ripped ripper rise risen rises rising risk risks risky rita ritchie rite ritual rituals ritz rival rivals river rivera rivers riviera roach road roadmap roads roadway roaming roanoke roast roasted rob robbery robbie robbins robe robert roberto roberts robin robot robotic robots robust roche rock rocker rocket rockets rockies rockin rocking rocks rocky rod rode rodeo rodgers rodney rods roger rogers rogue roland role roles rolex roll rolled roller rollers rolling rolls roma roman romance romania romans rome romeo roms ronald ronnie roof roofing rookie room rooms root rooted roots rope ropes rosa rose rosen roses rosie ross rossi roster roswell rot rotary rotate roth rotor rotten rouge rough roughly round rounded rounds roundup route routed router routers routes routine routing rove rover row rowan rowe rowing rowling rows roxy royal royale royals royalty royce rsvp rub rubber rubbing rubbish rubin ruby rude rudolph rudy rug rugby rugged rugs ruin ruined ruins rule ruled ruler rulers rules ruling rulings rum rumble rumor rumors run runaway runner runners running runoff runs runtime runway rupee rupert rural rush rushed rushing russ russell russia russian rust rustic rusty rut rutgers ruth rutland rwanda ryan ryder saab sabbath sack sacks sacred sad saddam saddle sadly sadness safari safaris safe safely safer safety sag saga sage sagem sahara said sail sailing sailor sailors saint saints sakai sake salad salads salary sale salem sales saline sally salmon salomon salon salons saloon salsa salt salts salute salvage samba same sammy samoa sample sampled sampler samples samson samsung samuel samurai sanchez sand sandal sandals sandbox sander sanders sandisk sandra sands sandy sane sanford sang sanity sans santa santana santo santos sanyo sap sapiens sara sarah sars sassy sat sata satan satin satire satisfy saturn sauce sauces saudi saul sauna sausage savage savanna save saved saver savers saves saving savings savior savvy saw saws sawyer saxon say saying says sbin sbjct scalar scale scaled scales scaling scam scams scan scandal scanned scanner scans scar scarce scare scared scarf scarlet scars scarves scary scat scene scenery scenes scenic scent scented schema scheme schemes schmidt scholar school schools schultz science scion scooby scoop scooter scope scopes score scored scores scoring scorpio scotch scotia scots scott scout scouts scrap scraps scratch scream screen screens screw screwed screws script scripts scroll scrolls scrub scsi scuba sdram sea seafood seagate seal sealed sealing seals seam sean search sears seas seaside season seasons seat seated seating seats seattle second seconds secrecy secret secrets secs secsg sect section sector sectors secular secunia secure secured sedan sedona see seed seeds seeing seek seeker seekers seeking seeks seem seemed seems seen sees seether sega segment seiko seismic seite seize seized seizure seldom select selects self selfish sell seller sellers selling sells semi seminar senate senator send sender sending sendo sends seneca senegal senior seniors sense senses sensing sensor sensors sensory sensual sent seoul sept septic sequel serbia serbian serena sergio serial serials serie series serif serious sermon sermons serpent serum serv servant serve served server servers serves service serving servlet sesame session sesso set seth sets setting settle settled setup seven seventh seventy several severe seville sew sewage sewer sewing sexcam sexe sexes sexo sexual sexy seymour sgml shack shade shaded shades shadow shadows shady shaft shah shake shaker shakes shaking shakira shall shallow shalt shame shampoo shane shania shannon shape shaped shapes shaping shapiro share shared shares sharing shark sharks sharon sharp sharper sharply shaun shave shaved shaving shaw shawn she shea shear shed sheds sheehan sheep sheer sheet sheets sheikh sheila shelby sheldon shelf shell shelley shells shelter shelton shelves shemale sheriff sherman sherry shield shields shift shifted shifts shimano shin shine shines shining shiny ship shipped ships shire shirley shirt shirts shock shocked shocks shoe shoes shook shoot shooter shoots shop shoppe shopper shoppy shops shore shores short shorter shortly shorts shot shotgun shots should shout shouted shouts show showed shower showers showing shown shows shrek shrimp shrine shrink shrubs shuffle shui shut shutter shuttle shy siam sibling sich sicily sick side sidebar sided sides siding sidney siege siemens siena sierra sigh sight sights sigma sign signage signal signals signed signing signs signup silence silent silica silicon silk silky silly silva silver similar simmons simon simone simple simpler simply simpson sims sin sinatra since sincere sind sing singer singers singh singing single singled singles sings sink sinking sinks sins sinus sion sioux sip sir sire sirius sister sisters sit site sitemap sites sith sits sitting situ six sixteen sixth sixty size sized sizeof sizes sizing skate skates skating sketch ski skies skiing skill skilled skills skin skinner skinny skins skip skipped skirt skirts skis skull sky skye skyline skype slab slac slack slam slang slap slash slate slater slave slavery slaves slayer sleek sleep sleeper sleeps sleepy sleeve sleeves slender slept slice sliced slices slick slide slider slides sliding slight slim sling slip slipped slips sloan slogan slope slopes slot slots slovak slow slowed slower slowing slowly sludge slug sly small smaller smart smarter smash smell smells smes smile smiled smiles smiley smilies smiling smith smoke smoked smoker smokers smoking smoky smooth smtp smugmug snack snacks snake snakes snap snatch sneak sniper snmp snooker snoop snow snowy snyder soak soap soaps soar soaring sob sober sobre soccer social society socio sock socket sockets socks soda sodium sofa sofas sofia soft softly soho soil soils solar solaris sold solder soldier sole soleil solely solid solids solo solomon soluble solve solved solvent solving soma somalia some someday somehow someone son sonata song songs sonia sonic sonny sonoma sons sont sony soon sooner soonest sophia sophie soprano sore sorrow sorry sort sorted sorting sorts sot sought soul souls sound sounded sounds soup soups sour source sources south soviet sow soy soybean spa space spaced spaces spacing spades spain spam span spanish spank spans sparc spare spares spark sparkle sparks sparrow sparse spas spatial spawn speak speaker speaks spear spears spec special species specify specs spectra speech speed speeds speedy spell spelled spells spencer spend spends spent sperm sphere spheres spice spices spicy spider spiders spies spike spikes spill spin spinach spinal spindle spine spiral spires spirit spirits spit spite splash split splits spoiler spokane spoke spoken sponge sponsor spoon sport sports spot spots spotted spouse spouses spray spread spreads spring springs sprint spruce spun spur spurs spy spying spyware sqrt squad square squared squares squash squeeze squid squirt staa stab stable stables stacey stack stacked stacks stacy stadium staff stag stage staged stages staging stain staind stained stains stair stairs stake stakes stale stales stall stalls stamp stamped stamps stan stance stand standby stands stanley stanton staple staples star starch stare stared staring stark starr stars start started starter starts startup stat state stated staten states static stating station stats statue statues status statute stay stayed staying stays stderr steady steak steaks steal steals stealth steam steel steele steep steer stefan stefani stein steiner stella stellar stem stems step stephan stephen stepped steps stereo sterile stern steroid steve steven stevens stevie stew stewart stick sticker sticks sticky stiff still stills stimuli sting stir stitch stock stocked stocks stoke stokes stole stolen stomach stone stones stony stood stool stools stop stopped stops storage store stored stores storey stories storing storm storms story stout stove stoves strain strains strait strand strands strange strap strapon straps strauss straw stray streak stream streams street streets stress stretch strict strike strikes string strings strip stripe striped stripes strips strive stroke strokes stroll strong struck struct struts stuart stub stuck stud student studied studies studio studios studs study stuff stuffed stunt stupid sturdy sty style styled styles styling stylish stylus sub subaru subject sublime submit submits subpart subs subset subsidy subtle subunit suburb suburbs subway succeed success such suche suck sucked sucking sucks suction sudan sudbury sudden sudoku sue sued suede suffer suffers suffix suffolk sugar suggest suicide suit suite suited suites suits sulfate sulfur sulphur sum summary summer summers summit sums sun sunday sundays sung sunny sunrise suns sunset suny sup super superb supp supper suppl supply support suppose supra supreme sure surely surf surface surfer surfers surfing surge surgeon surgery surname surplus surrey survey surveys survive susan suse sushi susie suspect suspend sussex sustain sutton suvs suzanne suzuki svcd sven svenska swallow swamp swan swansea swap swear sweat sweater sweden swedish sweeney sweep sweet sweets swell swept swift swim swindon swing swinger swings swiss switch swivel sword swords sworn sybase sydney sylvia symbian symbol symbols symptom sync synergy synonym syntax synth syria syrian syrup system systems tab table tables tablet tablets taboo tabs tack tackle tackles taco tacoma tactic tactics tag tagged tagging tags tahiti tahoe tail tailed tailor tails taipei taiwan take taken takes taking talbot tale talent talents tales taliban talk talked talking talks tall tally tamiflu tamil tammy tampa tan tandem tang tango tank tanks tanned tanner tanning tanya tap tape tapes tapped tapping taps tar tara target targets targus tariff tariffs tarot task tasks taste tastes tasting tasty tata tate tattoo tattoos taught taurus tavern tawnee taxable taxes taxi taxis taylor tea teach teacher teaches teak teal team teamed teams tear tears teas tease tech techno techs teddy teen teenage teens tees teeth tehran tele telecom tell teller telling tells telnet telstra temp tempe temper temple temples tempo temps tempted ten tenant tenants tend tended tender tenders tends tennis tenor tens tense tension tent tenth tents tenure teresa term termed terms terra terrace terrain terre terri terrier terror terry tesco test tested tester testers testify testing tests tetris texans texas text textile texts textual texture thai thames than thank thanked thanks thanx that thats the theater theatre thee theft thehun their theirs them theme themed themes then thence theo theorem theory therapy there thereby therein thereof thereon theres theresa thereto thermal these theses thesis theta they thick thief thieves thigh thighs thin thing things think thinks third thirds thirty this thistle thomas thomson thong thongs thor those thou though thought thread threads threat threats three threw thrice thrill thrive throat throne through throw thrown throws thru thrust thug thumb thumbs thunder thurs thus thyroid tiava tibet tibetan tick ticker ticket tickets tidal tide tides tidy tie tied tier ties tiff tiffany tiger tigers tight tightly tights tiki tile tiles till tilt timber time timed timely timeout timer timers times timing timor timothy tin tina tiny tion tional tions tip tipping tips tire tired tires tissue tissues titan titanic titans title titled titles tits titten tittens titus tive tivo tivoli toast toaster tobacco tobago toby today todays todd toddler todo todos toe toes toggle togo toilet toilets tokelau token tokens tokyo told toledo tolkien toll tomato tomb tomcat tome tommy tomtom ton tone toner tones tonga tongue toni tonight tonnes tons tony took tool toolbar toolbox toolkit tools toon toons tooth top topaz topeka topic topical topics topless topped topps tops torah torch tori torino torn tornado toronto torque torrent torres torso tort torture tory toshiba toss tossed tot total totally totals tote touch touched touches tough tour touring tourism tourist tours tous tout tow toward towards towel towels tower towers towing town towns toxic toxins toy toyota toys trac trace traced traces tracey tracing track tracked tracker tracks tract tractor tracy trade traded trader traders trades trading traffic tragedy tragic trail trailer trails train trained trainee trainer trains trait traits tran trance tranny trans transit trap trapped traps trash trauma travel travels travis tray trays tread treat treated treats treaty tree trees trek trembl trench trend trends trendy trent trenton treo tres trevor trial trials tribal tribe tribes tribune tribute trick tricks tricky tried tries trigger trilogy trim trimmed trina trinity trio trip triple tripod trips trish tristan triumph trivia trivial trivium trojan trojans troll trolley trong troop troops trophy trouble trout troy truck trucks true truly truman trump trumpet trunk trust trusted trustee trusts truth truths try trying tsunami tub tube tubes tubing tubs tubular tuck tucker tucson tues tuesday tug tuition tulip tulsa tumble tummy tumor tumors tuna tune tuned tuner tuners tunes tuning tunisia tunnel tunnels turbine turbo turf turin turismo turkey turkish turks turn turned turner turning turnout turns turtle turtles tuscany tutor tutors tuvalu twain tweak tweed twelve twenty twice twiki twin twink twinks twins twist twisted twiztid two tycoon tying tyler tyne type typed typedef typekey typepad types typical typing typo tyranny tyre tyres tyson uber ubuntu ucla uefa uganda ugly ukraine ulster ultima ultra ultram unable unaware uncle unclear uncover uncut undef under undergo undo undp unesco unfair unhappy unicef unicode unified uniform union unions unique unisex unit unite united units unity univ unix unknown unless unlike unlock unnamed unpaid unrated unread unreal unsafe unseen unsure until unto unused unusual unveils unwrap update updated updates upgrade upload uploads upon upper upright upscale upset upside upskirt uptake uptime upto uptown upward upwards uranium urban urbana urge urged urgency urgent urges urging urinary urine urls urn urology uruguay usable usage usaid usda use used useful useless usenet user userpic users uses usgs usher using usps ussr usual usually utah util utility utilize utils utmost utopia utter utterly vacancy vacant vaccine vacuum vagina vaginal vaginas vague vail vain vaio vale valerie valet valid valley valleys value valued values valve valves vampire van vance vanessa vanilla vanity vans vantage vanuatu vapor variant varied varies variety various varsity vary varying vase vases vast vat vatican vaughan vaughn vault vaults vdata vector vectors vega vegan vegas vehicle veil vein veins velcro velvet vending vendor vendors venice venom vent ventura venture venue venues venus vera verb verbal verbs verde verdict verify veritas verizon verlag vermont vernon verona versa versace verse verses version versus vertex very vessel vessels vest vested vests vet veteran veto vets vgroup via viable vibe vibrant vice vicious vicki victim victims victor victory vida video videos vids vienna viet vietnam view viewed viewer viewers viewing views viii viking vikings villa village villas ville vince vincent vinci vine vinegar vines vintage vinyl viola violate violent violet violin vioxx viper viral virgin virgins virtual virtue virtues virus viruses visa visas visible vision visions visit visited visitor visits visor vista visual vita vitae vital vitamin vitro viva vivian vivid vivo vlan vocal vocals vodka vogue voice voices void voip volcano vols volt voltage volts volume volumes volvo vonage voodoo voor vortex vote voted voter voters votes voting voucher vous vow vows voyage voyager voyer voyeur voyuer vsnet vuitton wacky waco wade wag wage wages wagner wagon waist wait waited waiting waits waive waived waiver wake waking walden wales walk walked walker walking walkman walks wall wallace wallet wallets wallis walls walmart walnut walsh walt walter walters waltham walton waltz wand wander wang wanna want wanted wanting wants war ward wards ware warez warfare warm warmer warming warmth warn warned warner warning warns warp warrant warren warrior wars warsaw warwick was wash washed washer washers washing waste wasted wastes wasting watch watched watches water waters watkins watson watt watts wave waves wax way wayne ways weak weaker wealth wealthy weapon weapons wear wearing wears weary weather weave weaver weaving web webb webcam webcams webcast weber webinar weblog weblogs webmail webmd webmin webpage webring webs website webster wed wedding wedge weed weeds week weekday weekend weekly weeks weezer weigh weighed weighs weight weights weir weird weiss welch welcome weld welding welfare well wells welsh wendy went were werner wesley west western westin weston wet wetland whale whales wharf what whats wheat wheaton wheel wheeled wheeler wheels when where whereas whereby wherein whether which while whilst whip whipped whiskey whisky whisper whistle white whites whitman whitney who whoever whois whole wholly whom whose why wichita wicked wicker wide widely wider widest widget widgets widow width wien wife wifi wig wigan wight wigs wiki wilcox wild wilde wilder wiley wilhelm wilkes wilkins will willard william willie willing willis willow wills willy wilson wilton win winamp wind winding window windows winds windsor windy wine winery wines wing winged wings wink winme winner winners winnie winning winnt wins winston winter winters winxp wipe wire wired wires wiring wisdom wise wisely wish wished wishes wishing wit witch witches with within without witness witty wives wizard wizards wlan wnba woes wok woke wolf wolfe wolves woman women womens won wonder wonders wong wont wood wooden woods woody wool word wording words wore work worked worker workers working workout works world worlds worm worms worn worried worries worry worse worship worst worth worthy would wound wounded wounds woven wow wrap wrapped wrapper wraps wrath wreck wrench wretch wright wrist writ write writer writers writes writing written wrong wrote wrought wsop wwii wyatt wyndham wyoming xavier xbox xemacs xeon xerox xhtml xiii xlibs xmas xoops xpress xslt xtreme xvid xxxx yacht yachts yahoo yak yakima yale yam yamaha yang yankee yankees yap yard yards yarn yates yaw yeah year yearly years yeast yell yellow yemen yes yet yew yield yielded yields ymca yoga yogurt york yorker you young younger your yours youth youths yuan yukon yummy yves yyyy zach zaire zambia zap zdnet zealand zebra zelda zen zenith zero zeta zhang ziff zinc zine zion zip zipper zodiac zombie zone zones zoning zoo zoology zoom zope zshops zurich".split(" "));
-const STARTERS7 = ["planets","stables","friends","staples","stripes","coupled","creates","derived","diverse","pointer","pointed","priests","staring","statute","storing","streams","strings","striped","tracked","valleys"];
-const STARTERS6 = ["charts","sports","brandy","chairs","clamps","dinner","driver","grains","linens","paints","plains","planes","plants","shoots","shorts","stales","starts","suites","swings","trains","abuses","agreed","aliens","awards","beasts"];
+/* Themed starter pools. Every word below is verified to shrink step-by-step
+   down to a 3-letter word using the embedded dictionary. Rounds climb from
+   forgiving 6-letter words with many winning first zaps to 7-letter words
+   where often only one first zap can win. */
+const CATEGORIES = {
+  everyday: { icon:"🌱", name:"Warm-Up", theme:"Everyday Things", words:["charts","sports","chairs","clamps","grains","paints","plants","trains","swings","starts","shoots","shorts"] },
+  nature:   { icon:"🌿", name:"Nature Trail", theme:"Outdoors & Weather", words:["stones","flower","valley","plains","planes","shores","rapids","stream","strand","stales"] },
+  animals:  { icon:"🐾", name:"Animal Kingdom", theme:"Creatures Great & Small", words:["beasts","tigers","whales","marlin","breeds"] },
+  space:    { icon:"🚀", name:"Space & Sky", theme:"Planets, Probes & Stars", words:["planets","planet","aliens","probes","crater","proton","spaces","spaced"] },
+  finale:   { icon:"🏆", name:"Ray Master Finale", theme:"The Hardest Shrinks", words:["coupled","creates","derived","diverse","pointer","priests","staring","statute","storing","streams","strings","striped","tracked","valleys","flowers","bridges","friends","staples"] }
+};
+/* Clear level progression: length grows, winning paths narrow, time stays fair. */
+const ROUND_PLANS = [
+  { category:"everyday", difficulty:"Gentle",     note:"Lots of winning paths — find your feet" },
+  { category:"nature",   difficulty:"Easy-going", note:"Fewer paths — think one zap ahead" },
+  { category:"animals",  difficulty:"Tricky",     note:"Dead ends lurk — Undo is your friend" },
+  { category:"space",    difficulty:"Hard",       note:"Longer words, tighter choices" },
+  { category:"finale",   difficulty:"Ray Master", note:"7 letters — often one winning first zap" }
+];
+const RARE_LETTERS = "jqxzkv";
 const ROUNDS = 5;
 const ROUND_SECONDS = 60;
 const MAX_LIVES = 3;
@@ -209,7 +328,12 @@ const els = { word:$("wordArea"), msg:$("message"), ladder:$("ladder"), score:$(
   undo:$("undoBtn"), hint:$("hintBtn"), start:$("startBtn"),
   startOverlay:$("startOverlay"), endOverlay:$("endOverlay"),
   endTitle:$("endTitle"), endText:$("endText"), endScore:$("endScore"), endDetail:$("endDetail"),
-  best:$("bestScore"), sound:$("soundBtn") };
+  best:$("bestScore"), sound:$("soundBtn"),
+  catChip:$("catChip"), roundPips:$("roundPips"), popups:$("popups"), hintPreview:$("hintPreview"),
+  banner:$("roundBanner"), bannerRound:$("bannerRound"), bannerCat:$("bannerCat"), bannerMeta:$("bannerMeta"),
+  rankTitle:$("rankTitle"), shareGrid:$("shareGrid"), breakdown:$("breakdownTable"),
+  statCleared:$("statCleared"), statStreak:$("statStreak"), statZaps:$("statZaps"), statBest:$("statBest"),
+  shareText:$("shareText"), copy:$("copyBtn") };
 
 let state = null; // {round, score, lives, hintsLeft, streak, ladder, current, roundEnd, timerId, locked, over}
 let best = 0;
@@ -239,10 +363,43 @@ function canWin(w){
   return ok;
 }
 function pickStarters(){
-  const six = shuffle(STARTERS6.slice()), seven = shuffle(STARTERS7.slice());
-  return [six[0], six[1], seven[0], seven[1], seven[2]];
+  /* One starter per round, drawn from that round's themed pool. */
+  return ROUND_PLANS.map(plan => {
+    const pool = shuffle(CATEGORIES[plan.category].words.slice());
+    return pool[0];
+  });
 }
 function setMsg(text, kind){ els.msg.textContent = text; els.msg.className = "msg " + (kind || "info"); }
+
+/* Floating score feedback above the tiles: +125, COMBO ×3, −50, PERFECT… */
+function showPopup(text, kind){
+  const p = document.createElement("div");
+  p.className = "popup" + (kind ? " " + kind : "");
+  p.textContent = text;
+  p.style.top = (els.popups.children.length * 26) + "px";
+  els.popups.appendChild(p);
+  setTimeout(() => { if(p.parentNode) p.parentNode.removeChild(p); }, 1100);
+}
+function pulseScore(){
+  els.score.classList.remove("scorepulse"); void els.score.offsetWidth; els.score.classList.add("scorepulse");
+}
+/* Round transition banner: announces theme, length and difficulty. */
+function showRoundBanner(roundNo, starterWord){
+  const plan = ROUND_PLANS[roundNo - 1], cat = CATEGORIES[plan.category];
+  els.bannerRound.textContent = "ROUND " + roundNo + " OF " + ROUNDS;
+  els.bannerCat.textContent = cat.icon + " " + cat.name;
+  els.bannerMeta.textContent = cat.theme + " · " + starterWord.length + " letters · " + plan.difficulty + " — " + plan.note;
+  els.banner.hidden = false;
+  setTimeout(() => { els.banner.hidden = true; }, 1400);
+}
+function rankForScore(score, won){
+  if(won && score >= 3200) return "👑 Grand Shrinker";
+  if(score >= 2600) return "🏆 Ray Master";
+  if(score >= 1900) return "🎯 Shrink Specialist";
+  if(score >= 1200) return "⚡ Zap Apprentice";
+  if(score >= 600) return "🔫 Ray Cadet";
+  return "🌱 Ray Rookie";
+}
 
 function render(){
   const s = state;
@@ -250,7 +407,19 @@ function render(){
   els.round.textContent = s.round + " / " + ROUNDS;
   els.lives.innerHTML = "♥".repeat(s.lives) + '<span class="off">' + "♥".repeat(MAX_LIVES - s.lives) + "</span>";
   els.hints.textContent = s.hintsLeft;
-  els.streak.textContent = s.streak >= 2 ? "🔥 streak ×" + s.streak : "";
+  els.streak.textContent = s.streak >= 2 ? "🔥 COMBO ×" + s.streak : "";
+  els.streak.className = "stat streak" + (s.streak >= 3 ? " big" : "");
+  els.hint.textContent = s.hintsLeft > 0 ? "💡 Hint (−50 · " + s.hintsLeft + " left)" : "💡 No hints left";
+  /* round pips + category chip: where am I in the 5-round climb? */
+  let pips = "";
+  for(let r = 1; r <= ROUNDS; r++){
+    const res = s.results && s.results[r - 1];
+    const cls = res ? (res.cleared ? "done" : "failed") : (r === s.round && !s.over ? "now" : "");
+    pips += '<span class="pip ' + cls + '"></span>';
+  }
+  els.roundPips.innerHTML = pips;
+  const plan = ROUND_PLANS[Math.min(s.round, ROUNDS) - 1], cat = CATEGORIES[plan.category];
+  els.catChip.innerHTML = cat.icon + " " + cat.name + " · " + cat.theme + ' <span class="diff">· ' + plan.difficulty + "</span>";
   // progress dots: lengths from starter length down to 3
   const startLen = s.ladder[0].length, curLen = s.current.length;
   let dots = "";
@@ -263,7 +432,7 @@ function render(){
   els.word.innerHTML = "";
   [...s.current].forEach((ch, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "tile"; b.textContent = ch.toUpperCase();
+    b.type = "button"; b.className = "tile enter"; b.style.animationDelay = (i * 45) + "ms"; b.textContent = ch.toUpperCase();
     b.setAttribute("aria-label", "Zap letter " + ch + " at position " + (i+1));
     b.disabled = s.locked || s.over;
     b.addEventListener("click", () => attemptRemove(i));
@@ -295,7 +464,8 @@ function tick(){
 function startGame(){
   const starters = pickStarters();
   state = { round:1, score:0, lives:MAX_LIVES, hintsLeft:MAX_HINTS, streak:0,
-            ladder:[], current:"", starters, roundEnd:0, timerId:null, locked:false, over:false };
+            ladder:[], current:"", starters, roundEnd:0, timerId:null, locked:false, over:false,
+            results:[], bestStreak:0, totalZaps:0, roundScore:0, roundMistakes:0, roundHints:0, clearedCount:0 };
   els.startOverlay.hidden = true;
   els.endOverlay.hidden = true;
   els.start.textContent = "↻ Restart";
@@ -306,9 +476,20 @@ function startRound(){
   s.current = s.starters[s.round - 1];
   s.ladder = [s.current];
   s.locked = false;
-  setMsg("Round " + s.round + ": shrink " + s.current.toUpperCase() + " down to 3 letters!", "info");
+  s.roundScore = 0; s.roundMistakes = 0; s.roundHints = 0;
+  els.hintPreview.innerHTML = "";
+  els.popups.innerHTML = "";
+  const plan = ROUND_PLANS[s.round - 1], cat = CATEGORIES[plan.category];
+  setMsg(cat.icon + " Round " + s.round + " — " + cat.name + ": shrink " + s.current.toUpperCase() + " down to 3 letters!", "info");
   render();
+  showRoundBanner(s.round, s.current);
   startTimer();
+}
+function recordRoundResult(cleared){
+  const s = state;
+  const plan = ROUND_PLANS[s.round - 1], cat = CATEGORIES[plan.category];
+  s.results[s.round - 1] = { cleared, category: cat.icon + " " + cat.name, ladder: s.ladder.slice(), points: s.roundScore };
+  if(cleared) s.clearedCount += 1;
 }
 function attemptRemove(index){
   const s = state;
@@ -318,35 +499,50 @@ function attemptRemove(index){
   if(WORDS.has(candidate)){
     if(tiles[index]) tiles[index].classList.add("zapped");
     s.streak += 1;
-    const pts = 100 + 25 * (s.streak - 1);
-    s.score += pts;
+    s.bestStreak = Math.max(s.bestStreak, s.streak);
+    s.totalZaps += 1;
+    const comboPts = 25 * (s.streak - 1);
+    const rarePts = [...candidate].some(ch => RARE_LETTERS.includes(ch)) ? 30 : 0;
+    const pts = 100 + comboPts + rarePts;
+    s.score += pts; s.roundScore += pts;
     s.current = candidate;
     s.ladder.push(candidate);
+    els.hintPreview.innerHTML = "";
     sfx.zap();
+    showPopup("+" + pts, s.streak >= 3 ? "combo" : "");
+    if(s.streak >= 2) showPopup("🔥 COMBO ×" + s.streak, "combo");
+    if(rarePts) showPopup("✨ Rare-letter bonus +30", "bonus");
+    pulseScore();
     if(candidate.length === 3){
       s.locked = true;
       const timeBonus = 200 + 5 * Math.max(0, Math.ceil((s.roundEnd - Date.now()) / 1000));
-      s.score += timeBonus;
-      setMsg("🎉 " + candidate.toUpperCase() + " — round cleared! +" + timeBonus + " bonus", "good");
+      const perfect = s.roundMistakes === 0 && s.roundHints === 0;
+      const perfectBonus = perfect ? 150 : 0;
+      s.score += timeBonus + perfectBonus; s.roundScore += timeBonus + perfectBonus;
+      showPopup("🎉 Round bonus +" + timeBonus, "bonus");
+      if(perfect) showPopup("⭐ PERFECT ROUND +150", "combo");
+      setMsg("🎉 " + candidate.toUpperCase() + " — round cleared! +" + timeBonus + " bonus" + (perfect ? " · ⭐ PERFECT +150 (no mistakes, no hints)" : ""), "good");
       sfx.clear();
       stopTimer();
+      recordRoundResult(true);
       render();
       saveBest();
-      setTimeout(nextAfterClear, 1500);
+      setTimeout(nextAfterClear, 1700);
     } else {
       const moves = shrinksOf(candidate);
       if(moves.length === 0){
         setMsg("⚠ Dead end — " + candidate.toUpperCase() + " can't shrink further. Undo and try another letter!", "bad");
       } else {
-        setMsg("✓ " + candidate.toUpperCase() + " is a word! +" + pts + (s.streak >= 2 ? " (streak ×" + s.streak + ")" : ""), "good");
+        setMsg("✓ " + candidate.toUpperCase() + " is a word! +" + pts + (s.streak >= 2 ? " (combo ×" + s.streak + ")" : "") + (rarePts ? " · rare-letter bonus" : ""), "good");
       }
       render();
     }
   } else {
     s.streak = 0;
+    s.roundMistakes += 1;
     sfx.bad();
     els.word.classList.remove("shake"); void els.word.offsetWidth; els.word.classList.add("shake");
-    setMsg("✗ " + candidate.toUpperCase() + " isn't a word — streak lost. Try another letter!", "bad");
+    setMsg("✗ " + candidate.toUpperCase() + " isn't a word — combo lost. Try another letter!", "bad");
     render();
   }
 }
@@ -363,6 +559,7 @@ function onTimeout(){
   stopTimer();
   s.lives -= 1;
   s.streak = 0;
+  recordRoundResult(false);
   sfx.timeout();
   if(s.lives <= 0){
     setMsg("⏰ Time's up — no lives left!", "bad");
@@ -385,25 +582,53 @@ function undo(){
   if(!s || s.over || s.locked || s.ladder.length <= 1) return;
   s.ladder.pop();
   s.current = s.ladder[s.ladder.length - 1];
+  els.hintPreview.innerHTML = "";
   setMsg("↩ Back to " + s.current.toUpperCase() + ". Try a different letter.", "info");
   render();
 }
 function hint(){
   const s = state;
-  if(!s || s.over || s.locked || s.hintsLeft <= 0) return;
+  if(!s || s.over || s.locked) return;
+  if(s.hintsLeft <= 0){
+    setMsg("💡 No hints left this game — trust your ray hand!", "bad");
+    els.word.classList.remove("shake"); void els.word.offsetWidth; els.word.classList.add("shake");
+    return;
+  }
   const good = shrinksOf(s.current).filter(m => canWin(m.word));
   if(good.length === 0){
-    setMsg("💡 No moves from here — Undo and try another path!", "bad");
+    setMsg("💡 No winning moves from here — Undo and try another path! (hint not charged)", "bad");
     return;
   }
   s.hintsLeft -= 1;
-  s.score = Math.max(0, s.score - 50);
+  s.roundHints += 1;
+  s.score = Math.max(0, s.score - 50); s.roundScore = Math.max(0, s.roundScore - 50);
   const pick = good[Math.floor(Math.random() * good.length)];
   sfx.hint();
+  showPopup("−50 hint", "minus");
   const tile = els.word.children[pick.index];
-  if(tile){ tile.classList.add("hinted"); setTimeout(() => tile.classList.remove("hinted"), 1100); }
-  setMsg("💡 Try zapping the " + s.current[pick.index].toUpperCase() + " — it leaves " + pick.word.toUpperCase() + ". (−50)", "info");
+  if(tile){ tile.classList.add("hinted"); setTimeout(() => tile.classList.remove("hinted"), 1600); }
+  /* Ghost preview: the word as it would look after the suggested zap. */
+  let ghost = "";
+  [...s.current].forEach((ch, i) => {
+    ghost += '<span class="g' + (i === pick.index ? " gone" : "") + '">' + ch.toUpperCase() + "</span>";
+  });
+  els.hintPreview.innerHTML = "💡 Zap the <b>" + s.current[pick.index].toUpperCase() + "</b> → " +
+    pick.word.toUpperCase() + ' <span class="ghost">' + ghost + "</span> · " +
+    good.length + (good.length === 1 ? " winning move" : " winning moves") + " from here · " + s.hintsLeft + " hints left";
+  setMsg("💡 Hint used (−50). The pulsing letter is a safe zap — preview below the tiles.", "info");
   render();
+}
+function buildShareSummary(won){
+  const s = state;
+  const grid = ROUND_PLANS.map((plan, i) => {
+    const r = s.results[i];
+    return r ? (r.cleared ? "🟩" : "🟥") : "⬜";
+  }).join("");
+  const lines = s.results.map((r, i) => r
+    ? "R" + (i + 1) + " " + r.category + ": " + r.ladder.map(w => w.toUpperCase()).join("→") + " (" + r.points + ")"
+    : "R" + (i + 1) + ": not reached");
+  return "SHRINK RAY! " + (won ? "🏆" : "🔫") + " " + s.score.toLocaleString() + " pts · " + rankForScore(s.score, won) + "\n" +
+    grid + "  🔥 best combo ×" + s.bestStreak + " · " + s.totalZaps + " good zaps\n" + lines.join("\n");
 }
 function endGame(won){
   const s = state;
@@ -413,27 +638,49 @@ function endGame(won){
   saveBest();
   const cleared = s.clearedCount || 0;
   els.endTitle.textContent = won ? "🏆 You win!" : "Game over";
+  els.rankTitle.textContent = rankForScore(s.score, won);
   els.endText.textContent = won
-    ? "You shrank every word down to size. The ray gun salutes you."
-    : (s.lives <= 0 ? "Out of lives — the words got the better of you this time." : "You ran out of rounds.");
-  els.endScore.textContent = s.score;
-  els.endDetail.textContent = "Rounds cleared: " + cleared + " / " + ROUNDS + "  ·  Best score: " + best;
+    ? "You shrank every word down to size — all 5 rounds cleared. The ray gun salutes you!"
+    : (s.lives <= 0 ? "Out of lives — the words got the better of you this time. One more run?" : "You ran out of rounds.");
+  els.endScore.textContent = s.score.toLocaleString();
+  els.shareGrid.textContent = ROUND_PLANS.map((plan, i) => {
+    const r = s.results[i];
+    return r ? (r.cleared ? "🟩" : "🟥") : "⬜";
+  }).join("");
+  els.statCleared.textContent = cleared + "/" + ROUNDS;
+  els.statStreak.textContent = "×" + s.bestStreak;
+  els.statZaps.textContent = s.totalZaps;
+  els.statBest.textContent = best.toLocaleString();
+  let rows = "<tr><th>Rd</th><th>Theme</th><th>Your shrink path</th><th style=\"text-align:right\">Pts</th></tr>";
+  ROUND_PLANS.forEach((plan, i) => {
+    const r = s.results[i], cat = CATEGORIES[plan.category];
+    rows += "<tr><td>" + (i + 1) + "</td><td>" + cat.icon + " " + cat.name + "</td>" +
+      '<td class="lad">' + (r ? r.ladder.map(w => w.toUpperCase()).join(" → ") + (r.cleared ? " ✓" : " ✗") : "not reached") + "</td>" +
+      '<td class="pts">' + (r ? r.points : "—") + "</td></tr>";
+  });
+  els.breakdown.innerHTML = rows;
+  els.endDetail.textContent = "Rounds cleared: " + cleared + " / " + ROUNDS + "  ·  Best score: " + best.toLocaleString();
+  els.shareText.textContent = buildShareSummary(won);
+  els.copy.textContent = "📋 Copy result summary";
   els.endOverlay.hidden = false;
   if(won) sfx.win();
   render();
 }
-/* track cleared rounds: wrap nextAfterClear counting */
-const _nextAfterClear = nextAfterClear;
-nextAfterClear = function(){
-  if(state) state.clearedCount = (state.clearedCount || 0) + 1;
-  _nextAfterClear();
-};
 function bind(){
   els.start.addEventListener("click", startGame);
   $("overlayStartBtn").addEventListener("click", startGame);
   $("againBtn").addEventListener("click", startGame);
   els.undo.addEventListener("click", undo);
   els.hint.addEventListener("click", hint);
+  els.copy.addEventListener("click", () => {
+    const text = els.shareText.textContent;
+    const done = () => { els.copy.textContent = "✓ Copied — paste it anywhere!"; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => { els.copy.textContent = "Select the text above to copy"; });
+    } else {
+      els.copy.textContent = "Select the text above to copy";
+    }
+  });
   els.sound.addEventListener("click", () => {
     soundOn = !soundOn;
     els.sound.textContent = "Sound: " + (soundOn ? "on" : "off");
@@ -449,7 +696,8 @@ function bind(){
   });
   // pre-game idle state: show a sample word so the page isn't empty
   state = { round:1, score:0, lives:MAX_LIVES, hintsLeft:MAX_HINTS, streak:0,
-            ladder:["PLANETS"], current:"PLANETS", starters:[], roundEnd:0, timerId:null, locked:true, over:true };
+            ladder:["PLANETS"], current:"PLANETS", starters:[], roundEnd:0, timerId:null, locked:true, over:true,
+            results:[], bestStreak:0, totalZaps:0, roundScore:0, roundMistakes:0, roundHints:0, clearedCount:0 };
   render();
   setMsg("Press Start and zap a letter!", "info");
   els.ladder.innerHTML = "<b>PLANETS</b>";

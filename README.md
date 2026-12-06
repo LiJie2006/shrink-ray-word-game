@@ -11,12 +11,22 @@ letter per zap — but the letters left behind must still spell a real English w
 Shrink each word down to 3 letters to clear the round:
 `PLANETS → PLANTS → PANTS → ANTS → ANT`.
 
-- 5 rounds, 60 seconds each, 3 lives. There is usually more than one correct path;
-  a word with no valid shrink is a dead end — Undo and try another letter.
-- Scoring: +100 per shrink, +25 streak bonus per consecutive good zap, +200 plus
-  5 points per second left on a round clear. Hints cost 50 points (3 per game).
+- 5 themed rounds that climb in difficulty — 🌱 Warm-Up (everyday things) →
+  🌿 Nature Trail → 🐾 Animal Kingdom → 🚀 Space & Sky → 🏆 Ray Master Finale
+  (7 letters, often one winning first zap). 60 seconds each, 3 lives. A round
+  banner, category chip and progress pips always show where you are in the climb.
+  There is usually more than one correct path; a word with no valid shrink is a
+  dead end — Undo and try another letter.
+- Scoring: +100 per shrink, +25 combo bonus per consecutive good zap (with
+  floating score popups), +30 rare-letter bonus (J/Q/X/Z/K/V), +200 plus
+  5 points per second left on a round clear, and +150 for a PERFECT round
+  (no mistakes, no hints). Hints cost 50 points (3 per game) and preview the
+  word the suggested zap leaves behind.
+- Finish to earn a rank from Ray Rookie to Grand Shrinker, with a per-round
+  breakdown, a 🟩/🟥 results grid and a copyable result summary to share.
 - Controls: click/tap a letter tile, or type the letter; `U` undo, `H` hint.
-  The game page itself shows the full rules and controls.
+  Touch-friendly responsive layout for phone widths. The game page itself
+  shows the full rules and controls.
 
 ## Play it
 
@@ -35,7 +45,9 @@ python3 -m http.server 8000 --directory game
 - `main.ts` — the hand-in program the grader runs: copies `game/` and `screenshots/`
   to the output directory and writes `dossier.json` with the vendored library.
 - `vendor/makefun-game.ts` — make.fun's dossier library, unchanged from the bounty kit.
-- `screenshots/` — renders of the game: start screen, a round in progress, and the win screen.
+- `screenshots/` — renders of the game: start screen with rules, a round in
+  progress (category chip, combo popups, hint preview), and the results card
+  with rank, per-round breakdown and shareable summary.
 
 ## License
 
